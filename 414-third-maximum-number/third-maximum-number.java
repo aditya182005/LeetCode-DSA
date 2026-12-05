@@ -1,11 +1,29 @@
 class Solution {
     public int thirdMax(int[] nums) {
-        Set<Integer> s=new HashSet<>();
-        for(int n: nums) s.add(n);
-        if(s.size()<3) return Collections.max(s);
-        s.remove(Collections.max(s));
-        s.remove(Collections.max(s));
-        return Collections.max(s);
+        long first = Long.MIN_VALUE;
+        long second = Long.MIN_VALUE;
+        long third = Long.MIN_VALUE;
+        for(int num : nums)
+        {
+            if(num == first || num == second || num == third) continue;
+            if(num > first)
+            {
+                third = second;
+                second = first;
+                first = num;
+            }
+            else if(num > second)
+            {
+                third = second;
+                second = num;
+            }
+            else if(num > third)
+            {
+                third = num;
+            }
+
+        }
+        return third == Long.MIN_VALUE ? (int) first : (int) third;
 
     }
 }
