@@ -3,9 +3,12 @@ class Solution {
         Arrays.sort(costs);
         int count = 0;
         for(int cost : costs){
-            coins -= cost;
-            if(coins < 0) return count;
-            count++;
+            if(coins >= cost)
+            {
+                coins -= cost;
+                count++;
+            }
+            else break;
         }
         return count;
     }
