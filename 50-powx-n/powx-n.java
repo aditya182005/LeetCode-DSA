@@ -1,22 +1,22 @@
 class Solution {
     public double myPow(double x, int n) {
-         if(n < 0){
-            n = -n;
-            x = 1 / x;
+        double result = 1;
+        long temp = n;
+        if(temp < 0) temp = -1 * temp;
+        while(temp > 0)
+        {
+            if(temp % 2 == 1)
+            {
+                result = result * x;
+                temp = temp - 1;
+            }
+            else
+            {
+                x = x * x;
+                temp = temp / 2;
+            }
         }
-        
-        double pow = 1;
-        
-        while(n != 0){
-            if((n & 1) != 0){
-                pow *= x;
-            } 
-                
-            x *= x;
-            n >>>= 1;
-            
-        }
-        
-        return pow;
+        if(n < 0) result = (double) (1.0) / (double) (result);
+        return result;
     }
 }
